@@ -4,14 +4,14 @@
 
 当前版本：**0.3.0**。详见 [`CHANGELOG.md`](CHANGELOG.md)。
 
-> 当你在同一个项目里用 OpenClaw + Codex + Claude Code，每个 Agent 都是孤岛。Agent Mesh 是桥梁。
+> 当你在同一个项目里用多个 coding Agent，每个 Agent 都是孤岛。Agent Mesh 是桥梁。
 
 ## 解决什么问题
 
 你有多个 AI Agent 在同一个代码库里工作：
 - **OpenClaw** 负责编排和记忆管理
 - **Hermes** 负责实现功能、修 Bug 和处理 PR
-- **Claude Code** 做代码审查和重构
+- **其他 coding Agent** 做代码审查和重构
 - **Cursor** 在编辑器里
 
 每个 Agent 有独立的上下文窗口，互相看不到对方的进度。你花在 Agent 之间复制上下文的时间，比真正写代码还多。
@@ -60,7 +60,7 @@ mesh init
 
 ## 跨终端 / 跨设备 Mesh（实验性）
 
-Agent Mesh 可以在 WSL、macOS 终端、OpenClaw、Hermes、Claude Code、Codex 等任何能读写文件的 Agent 之间共享。
+Agent Mesh 可以在 WSL、macOS 终端、OpenClaw、Hermes、Codex 等任何能读写文件的 Agent 之间共享。
 
 **实验状态：** 跨设备 state sync 是 v0.3 的 opt-in 实验功能，还不是稳定 core 的保证能力。每台参与设备都必须安装独立的 `mesh` CLI 并确保在 `PATH` 里；`openclaw mesh` 不是可用 fallback；只复制出一个 `.mesh/` 目录、但没有正常的 `shared/`、`tasks/`、`pulse/` 结构，也不算完成接入。如果 client 上 `command -v mesh` 失败，就把该设备视为 **未接入 Mesh**，不要保留默认会调用 `mesh status` 或 `mesh pulse` 的启动规则。
 
@@ -310,7 +310,7 @@ mesh pulse read --all > /tmp/mesh-status.md
 # 注入上下文或通知用户
 ```
 
-### Codex / Claude Code
+### Codex / 其他 coding Agent
 
 在 Agent prompt 中加入：
 ```
@@ -344,7 +344,7 @@ git config core.hooksPath hooks
 
 设置你的 Agent 名称：
 ```bash
-export MESH_AGENT=hermes  # 或 codex, claude-code 等
+export MESH_AGENT=hermes  # 或 codex, another-agent 等
 ```
 
 ## GitHub Actions 模板
@@ -397,7 +397,7 @@ pytest -q tests/test_cli.py
 ```
 Hermes: "我刚 force-push 了 #77540"  →  更新 .mesh/pulse/hermes.json
 OpenClaw: 读 pulse  →  知道 Hermes 在等 CI
-Claude Code: 读 pulse  →  知道不要碰 #77540 区域
+另一个 Agent: 读 pulse  →  知道不要碰 #77540 区域
 用户: mesh status  →  一眼看到全部
 ```
 

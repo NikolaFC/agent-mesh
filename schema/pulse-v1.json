@@ -20,7 +20,7 @@
     "agentType": {
       "type": "string",
       "description": "Agent runtime/platform type",
-      "enum": ["openclaw", "codex", "claude-code", "cursor", "windsurf", "devin", "gemini", "custom"]
+      "enum": ["openclaw", "codex", "cursor", "windsurf", "devin", "gemini", "custom"]
     },
     "lastUpdate": {
       "type": "string",

@@ -52,4 +52,4 @@ Agent Mesh core is only the shared state layer. This agent must also wire Mesh i
 Use `mesh pulse touch --agent <your-name> --summary "heartbeat"` when you only need to refresh freshness without changing current task/status.
 
 ### Your agent name:
-Use a consistent name: `codex`, `claude-code`, `cursor`, `hermes`, `openclaw`, etc.
+Use a consistent name: `codex`, `cursor`, `hermes`, `openclaw`, or another stable agent name.

@@ -7,7 +7,7 @@
 
 Agent Mesh solves one problem: **AI agents can't see each other's work.**
 
-When you use OpenClaw + Codex + Claude Code on the same project, each agent has its own isolated context. There's no standard way to share progress, decisions, or blockers. You become the human message bus.
+When you use multiple coding agents on the same project, each agent has its own isolated context. There's no standard way to share progress, decisions, or blockers. You become the human message bus.
 
 Agent Mesh replaces that with a **shared folder + structured files** that any agent can read and write.
 

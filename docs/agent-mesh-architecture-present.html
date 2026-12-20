@@ -700,7 +700,7 @@
       <div class="content">
         <div class="stack">
           <h1>让 Agent 不再是孤岛。</h1>
-          <p class="lead">Agent Mesh 是一个轻量、文件优先、跨终端可同步（experimental）的多 Agent 协作层：用 <span class="accent">.mesh/</span> 作为共享状态，让 OpenClaw、Hermes、Claude Code、Cursor、Codex 看见彼此在做什么。</p>
+          <p class="lead">Agent Mesh 是一个轻量、文件优先、跨终端可同步（experimental）的多 Agent 协作层：用 <span class="accent">.mesh/</span> 作为共享状态，让 OpenClaw、Hermes、Cursor、Codex 和其他 Agent 看见彼此在做什么。</p>
           <div class="tagrow">
             <span class="tag">file-as-API</span>
             <span class="tag">zero server core</span>
@@ -781,7 +781,7 @@
           <div class="core"><div><strong>.mesh/</strong><span>shared state layer</span></div></div>
           <div class="node n1"><b>OpenClaw</b><span>主编排器；记忆、频道、heartbeat；读全局，写 openclaw pulse。</span></div>
           <div class="node n2"><b>Hermes</b><span>独立 coding/runtime；处理 PR、实现、修复；写 hermes pulse + task history。</span></div>
-          <div class="node n3"><b>Claude / Codex</b><span>审查、重构、one-shot coding；按稳定 agent name 接入。</span></div>
+             <div class="node n3"><b>其他 Agent / Codex</b><span>审查、重构、one-shot coding；按稳定 agent name 接入。</span></div>
           <div class="node n4"><b>Cursor / Editor</b><span>编辑器内 Agent；读任务上下文，避免重复劳动。</span></div>
           <div class="node n5"><b>State Machines</b><span>长任务通过 bridge 写入 task + sm-* pulse。</span></div>
         </div>
@@ -876,7 +876,7 @@ mesh doctor --fix-safe</div>
           <div class="topology">
             <div class="card device"><div class="big-number">WSL</div><p class="sublead">OpenClaw / Hermes / Codex<br><code>MESH_ROOT=~/agent-mesh-state</code></p><div class="arrow"></div><p class="small-note">mesh state sync</p></div>
             <div class="repo">experimental<br>private Git state repo<br><br>or<br><br>Tailscale SSH</div>
-            <div class="card device"><div class="big-number">Mac</div><p class="sublead">Claude Code / Cursor / local terminal<br><code>MESH_ROOT=~/agent-mesh-state</code></p><div class="arrow"></div><p class="small-note">explicit pull / push / sync</p></div>
+             <div class="card device"><div class="big-number">Mac</div><p class="sublead">Cursor / local terminal<br><code>MESH_ROOT=~/agent-mesh-state</code></p><div class="arrow"></div><p class="small-note">explicit pull / push / sync</p></div>
           </div>
         </div>
       </div>
@@ -925,7 +925,7 @@ mesh doctor --fix-safe</div>
           <div class="card stack tight">
             <h2>它不做什么？</h2>
             <ul class="list">
-              <li><span>不替代 OpenClaw / Hermes / Claude Code。</span></li>
+              <li><span>不替代 OpenClaw / Hermes 或其他 Agent。</span></li>
               <li><span>不自动读取或注入所有 raw transcript。</span></li>
               <li><span>不强迫 agent 更新 pulse；接入由 host prompt / heartbeat / watchdog 保证。</span></li>
               <li><span>不把 secrets、credentials、runtime logs 当迁移默认项。</span></li>
@@ -971,7 +971,7 @@ mesh mcp context pack --requesting-agent openclaw --target-session hermes:bug-12
           <h2>一句话总结：</h2>
           <p class="quote"><span class="accent">Agent Mesh 把多 Agent 协作从聊天转述，变成可读、可写、可验证的共享状态协议。</span></p>
           <div class="three">
-            <div class="card"><div class="mini">Today</div><h3>本地 Mesh + 实验性跨设备</h3><p class="sublead">OpenClaw、Hermes、Claude Code、Cursor 共享 task/pulse/context。</p></div>
+             <div class="card"><div class="mini">Today</div><h3>本地 Mesh + 实验性跨设备</h3><p class="sublead">OpenClaw、Hermes、Cursor 和其他 Agent 共享 task/pulse/context。</p></div>
             <div class="card"><div class="mini">Next</div><h3>更稳的 Agent 接入</h3><p class="sublead">把 prompt、heartbeat、watchdog、state machine bridge 做成标准 onboarding。</p></div>
             <div class="card"><div class="mini">Future</div><h3>受控上下文网络</h3><p class="sublead">MCP context pack、remote QMD、persona migration，逐步从“状态共享”走向“协作底座”。</p></div>
           </div>

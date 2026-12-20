@@ -2,7 +2,7 @@
 
 This runbook is for the **agent-side work** required after installing Agent Mesh. The CLI and `.mesh/` files are only the shared state layer; every participating agent must also wire Agent Mesh into its own startup prompt, heartbeat, task lifecycle, and optional watchdog.
 
-Read this once when onboarding a new agent runtime such as OpenClaw, Hermes, Codex, Claude Code, Cursor, or a custom worker.
+Read this once when onboarding a new agent runtime such as OpenClaw, Hermes, Codex, Cursor, or a custom worker.
 
 ## 0. What belongs outside Agent Mesh core?
 
@@ -171,7 +171,6 @@ Use one lowercase, stable name per runtime:
 - `openclaw`
 - `hermes`
 - `codex`
-- `claude-code`
 - `cursor`
 - `reviewer`
 - `sub-worker`

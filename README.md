@@ -4,7 +4,7 @@
 
 Current version: **0.3.0**. See [`CHANGELOG.md`](CHANGELOG.md).
 
-> When you use OpenClaw + Codex + Claude Code on the same project, each agent is an island. Agent Mesh is the bridge.
+> When you use multiple coding agents on the same project, each agent is an island. Agent Mesh is the bridge.
 
 [中文文档](README.zh-CN.md)
 
@@ -13,7 +13,7 @@ Current version: **0.3.0**. See [`CHANGELOG.md`](CHANGELOG.md).
 You have multiple AI agents working on your codebase:
 - **OpenClaw** orchestrating and managing memory
 - **Hermes** implementing features, fixing bugs, and handling PRs
-- **Claude Code** reviewing and refactoring
+- **Other coding agents** reviewing and refactoring
 - **Cursor** in your editor
 
 Each one has its own context window. They can't see each other's progress. You spend more time copying context between agents than actually getting work done.
@@ -62,7 +62,7 @@ mesh init
 
 ## Cross-terminal / cross-device Mesh (experimental)
 
-Agent Mesh can be shared across WSL, macOS terminals, OpenClaw, Hermes, Claude Code, Codex, and other file-capable agents.
+Agent Mesh can be shared across WSL, macOS terminals, OpenClaw, Hermes, Codex, and other file-capable agents.
 
 **Experimental status:** cross-device state sync is an opt-in v0.3 feature, not a guaranteed part of the stable core yet. Every participating device must have the standalone `mesh` CLI installed and on `PATH`; `openclaw mesh` is not a supported fallback, and a copied `.mesh/` directory without normal `shared/`, `tasks/`, and `pulse/` contents is not a completed onboarding. If `command -v mesh` fails on a client, treat that client as **not Mesh-enabled** and do not leave startup rules that assume `mesh status` or `mesh pulse` will work.
 
@@ -313,7 +313,7 @@ mesh pulse read --all > /tmp/mesh-status.md
 # Inject into context or notify human
 ```
 
-### Codex / Claude Code
+### Codex / Other coding agents
 Add to your agent prompt:
 ```
 Before editing code:
@@ -361,7 +361,7 @@ Before Agent Mesh, Hermes would write 22KB handoff documents and OpenClaw had to
 ```
 Hermes: "I just force-pushed #77540"  →  updates .mesh/pulse/hermes.json
 OpenClaw: reads pulse  →  knows Hermes is waiting for CI
-Claude Code: reads pulse  →  knows not to touch #77540 area
+Another agent: reads pulse  →  knows not to touch #77540 area
 Human: mesh status  →  sees everything at a glance
 ```
 
@@ -386,7 +386,7 @@ git config core.hooksPath hooks
 
 Set your agent name:
 ```bash
-export MESH_AGENT=hermes  # or codex, claude-code, etc.
+export MESH_AGENT=hermes  # or codex, another-agent, etc.
 ```
 
 ## GitHub Actions
