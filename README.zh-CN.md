@@ -438,4 +438,4 @@ mesh evolution sync --my-agent openclaw --since-hours 48
 
 ## 协议
 
-MIT
+MITNC-1.0，详见 [LICENSE](LICENSE)。

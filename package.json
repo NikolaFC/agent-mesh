@@ -3,7 +3,7 @@
   "version": "0.3.0",
   "private": true,
   "description": "File-based coordination protocol and CLI for peer AI agents.",
-  "license": "MIT",
+  "license": "LicenseRef-MITNC-1.0",
   "scripts": {
     "bootstrap": "python3 scripts/bootstrap.py",
     "verify": "python3 scripts/verify_suite.py && python3 scripts/hygiene_scan.py && python3 scripts/sync_drift_check.py",

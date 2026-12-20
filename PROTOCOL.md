@@ -356,4 +356,4 @@ This protocol follows SemVer:
 
 ## License
 
-MIT — Use freely, contribute back if it helps.
+MITNC-1.0 — 详见 [LICENSE](LICENSE)。

@@ -476,4 +476,4 @@ This is **not** read on every mesh interaction — it's a passive log that agent
 
 ## License
 
-MIT
+MITNC-1.0. See [LICENSE](LICENSE).
